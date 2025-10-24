@@ -1,0 +1,24 @@
+# Core dependencies
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Data generation (TPC-H)
+# We'll generate data using dbgen separately
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Testing
+pytest>=7.4.0
+
+# Utilities
+tqdm>=4.65.0
+scipy>=1.10.0
+
+# Jupyter for exploration
+jupyter>=1.0.0
+ipykernel>=6.20.0
+
+# For timing/profiling
+memory-profiler>=0.61.0
