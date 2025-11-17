@@ -13,24 +13,22 @@ import time
 
 def test_column(column_name: str, test_queries: list):
     """Test sketch on a specific TPC-H column"""
-    print(f"\n{'='*60}")
     print(f"Testing: {column_name}")
-    print('='*60)
     
     # Load data
-    print("\nLoading data...")
+    print("\nLoading data")
     data = load_processed_column(column_name)
-    print(f"✓ Loaded {len(data):,} rows")
+    print(f" Loaded {len(data):,} rows")
     print(f"  Range: [{data.min()}, {data.max()}]")
     print(f"  Unique values: {len(np.unique(data)):,}")
     
     # Build sketch
-    print("\nBuilding sketch...")
+    print("\nBuilding sketch")
     start = time.time()
     sketch = ColumnSketch(data, num_codes=256)
     build_time = time.time() - start
     
-    print(f"✓ Sketch built in {build_time:.2f}s")
+    print(f" Sketch built in {build_time:.2f}s")
     
     # Show stats
     stats = sketch.get_stats()
@@ -107,13 +105,10 @@ def test_column(column_name: str, test_queries: list):
         
         total_base_accesses += base_accesses
     
-    print(f"\n{'='*60}")
     print(f"Summary:")
     print(f"  All queries correct: {all_correct}")
     print(f"  Avg base accesses per query: {total_base_accesses/len(test_queries):,.0f}")
     print(f"  Avg base access rate: {total_base_accesses/len(test_queries)/len(data)*100:.3f}%")
-    print('='*60)
-
 
 def main():
     """Run tests on multiple columns"""

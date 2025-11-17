@@ -19,9 +19,7 @@ def test_tpch_q6_pattern():
       AND l_discount BETWEEN X AND Y
       AND l_quantity < Z
     """
-    print("="*70)
     print("DELIVERABLE 2: MULTI-COLUMN COORDINATION ON TPC-H")
-    print("="*70)
     
     # Load columns
     print("\nLoading TPC-H lineitem columns...")
@@ -32,14 +30,14 @@ def test_tpch_q6_pattern():
     }
     
     num_rows = len(data['l_shipdate'])
-    print(f"✓ Loaded {num_rows:,} rows")
+    print(f" Loaded {num_rows:,} rows")
     
     # Build multi-column sketch
     print("\nBuilding multi-column sketch...")
     start = time.time()
     multi_sketch = MultiColumnSketch(data, num_codes=256)
     build_time = time.time() - start
-    print(f"✓ Built in {build_time:.2f}s")
+    print(f" Built in {build_time:.2f}s")
     
     # Show stats
     stats = multi_sketch.get_stats()
@@ -76,14 +74,10 @@ def test_tpch_q6_pattern():
         }
     ]
     
-    print("\n" + "="*70)
     print("TESTING QUERIES")
-    print("="*70)
     
     for i, test_case in enumerate(test_cases, 1):
-        print(f"\n{'='*70}")
         print(f"Test {i}: {test_case['name']}")
-        print(f"{'='*70}")
         
         query = test_case['query']
         print(f"Query: {query}")
@@ -172,9 +166,7 @@ def test_predicate_count_scaling():
     """
     Test how benefit scales with number of predicates.
     """
-    print("\n" + "="*70)
     print("PREDICATE COUNT SCALING ANALYSIS")
-    print("="*70)
     
     # Load 4 columns
     print("\nLoading columns...")
@@ -186,7 +178,7 @@ def test_predicate_count_scaling():
     }
     
     num_rows = len(data['l_orderkey'])
-    print(f"✓ Loaded {num_rows:,} rows")
+    print(f" Loaded {num_rows:,} rows")
     
     print("\nBuilding sketches...")
     multi_sketch = MultiColumnSketch(data, num_codes=256)
@@ -237,9 +229,7 @@ def test_predicate_count_scaling():
             'reduction_pct': reduction
         })
     
-    print("\n" + "="*70)
     print("SUMMARY: How Benefit Scales with Predicate Count")
-    print("="*70)
     print(f"{'Predicates':<12} {'Naïve':<15} {'Coordinated':<15} {'Reduction':<12}")
     print("-"*70)
     for r in results:

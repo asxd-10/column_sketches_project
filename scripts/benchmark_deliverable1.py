@@ -20,9 +20,7 @@ def benchmark_column(column_name: str, num_queries: int = 100) -> pd.DataFrame:
     
     Returns DataFrame with results for each query.
     """
-    print(f"\n{'='*70}")
     print(f"Benchmarking: {column_name}")
-    print('='*70)
     
     # Load data
     data = load_processed_column(column_name)
@@ -122,9 +120,7 @@ def benchmark_column(column_name: str, num_queries: int = 100) -> pd.DataFrame:
 
 def main():
     """Run full Deliverable 1 benchmark"""
-    print("="*70)
     print("DELIVERABLE 1: SINGLE-COLUMN BASELINE BENCHMARK")
-    print("="*70)
     
     # Benchmark multiple columns
     columns = ['l_orderkey', 'l_discount', 'l_quantity']
@@ -144,7 +140,6 @@ def main():
     output_path = output_dir / 'deliverable1_baseline.csv'
     combined.to_csv(output_path, index=False)
     
-    print(f"\n{'='*70}")
     print(f"Benchmark complete!")
     print(f"Results saved to: {output_path}")
     print(f"Total queries: {len(combined)}")
@@ -155,8 +150,6 @@ def main():
     print(f"  Min speedup: {combined['speedup'].min():.2f}x")
     print(f"  Min speedup: {combined['speedup'].min():.2f}x")
     print(f"  Max speedup: {combined['speedup'].max():.2f}x")
-    print('='*70)
-
 
 if __name__ == "__main__":
     main()

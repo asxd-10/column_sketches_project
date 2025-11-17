@@ -16,9 +16,7 @@ from src.sketches.multi_column_sketch import MultiColumnSketch, ConjunctiveQuery
 def benchmark_predicate_count():
     """Vary number of predicates, measure improvement"""
     
-    print("="*70)
     print("BENCHMARK: Predicate Count Scaling")
-    print("="*70)
     
     # Load 4 columns
     data = {
@@ -89,9 +87,7 @@ def benchmark_predicate_count():
     output_dir.mkdir(parents=True, exist_ok=True)
     df.to_csv(output_dir / 'deliverable2_predicate_scaling.csv', index=False)
     
-    print("\n" + "="*70)
     print("Results saved to: results/benchmarks/deliverable2_predicate_scaling.csv")
-    print("="*70)
     
     return df
 
@@ -99,9 +95,7 @@ def benchmark_predicate_count():
 def benchmark_selectivity():
     """Vary selectivity, measure improvement"""
     
-    print("\n" + "="*70)
     print("BENCHMARK: Selectivity Impact")
-    print("="*70)
     
     data = {
         'l_shipdate': load_processed_column('l_shipdate'),
@@ -163,24 +157,18 @@ def benchmark_selectivity():
     df = pd.DataFrame(results)
     df.to_csv('results/benchmarks/deliverable2_selectivity.csv', index=False)
     
-    print("\n" + "="*70)
     print("Results saved to: results/benchmarks/deliverable2_selectivity.csv")
-    print("="*70)
     
     return df
 
 
 def main():
-    print("="*70)
     print("DELIVERABLE 2: COMPREHENSIVE BENCHMARK")
-    print("="*70)
     
     df_scaling = benchmark_predicate_count()
     df_selectivity = benchmark_selectivity()
     
-    print("\n" + "="*70)
     print("SUMMARY")
-    print("="*70)
     
     print("\nPredicate Count Scaling:")
     print(df_scaling.to_string(index=False))
@@ -188,9 +176,7 @@ def main():
     print("\n\nSelectivity Impact:")
     print(df_selectivity.to_string(index=False))
     
-    print("\n" + "="*70)
     print("DELIVERABLE 2 BENCHMARK COMPLETE")
-    print("="*70)
 
 
 if __name__ == "__main__":

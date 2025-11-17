@@ -40,7 +40,7 @@ def plot_base_access_rates(df: pd.DataFrame, output_dir: Path):
     
     plt.tight_layout()
     plt.savefig(output_dir / 'base_access_rates.png', dpi=300, bbox_inches='tight')
-    print(f"✓ Saved: base_access_rates.png")
+    print(f" Saved: base_access_rates.png")
     plt.close()
 
 
@@ -64,7 +64,7 @@ def plot_speedup_vs_selectivity(df: pd.DataFrame, output_dir: Path):
     
     plt.tight_layout()
     plt.savefig(output_dir / 'speedup_vs_selectivity.png', dpi=300, bbox_inches='tight')
-    print(f"✓ Saved: speedup_vs_selectivity.png")
+    print(f" Saved: speedup_vs_selectivity.png")
     plt.close()
 
 
@@ -96,15 +96,13 @@ def plot_query_time_comparison(df: pd.DataFrame, output_dir: Path):
     
     plt.tight_layout()
     plt.savefig(output_dir / 'query_time_comparison.png', dpi=300, bbox_inches='tight')
-    print(f"✓ Saved: query_time_comparison.png")
+    print(f" Saved: query_time_comparison.png")
     plt.close()
 
 
 def print_summary_table(df: pd.DataFrame):
     """Print summary statistics table"""
-    print("\n" + "="*70)
     print("DELIVERABLE 1: SUMMARY STATISTICS")
-    print("="*70)
     
     for col in df['column'].unique():
         subset = df[df['column'] == col]
@@ -158,10 +156,8 @@ def main():
     # Print summary table
     print_summary_table(df)
     
-    print(f"\n{'='*70}")
     print("Plot generation complete!")
     print(f"Plots saved to: {output_dir}")
-    print("="*70)
 
 
 if __name__ == "__main__":

@@ -54,7 +54,7 @@ class LineitemLoader:
         Returns:
             DataFrame with all columns
         """
-        print(f"Loading lineitem data from {self.tbl_path}...")
+        print(f"Loading lineitem data from {self.tbl_path}")
         
         # Read pipe-delimited file
         # Note: There's a trailing pipe, so we drop the last empty column
@@ -74,8 +74,8 @@ class LineitemLoader:
         self.data = df
         self.num_rows = len(df)
         
-        print(f"✓ Loaded {self.num_rows:,} rows")
-        print(f"✓ Memory usage: {df.memory_usage(deep=True).sum() / 1e6:.1f} MB")
+        print(f"  Loaded {self.num_rows:,} rows")
+        print(f" Memory usage: {df.memory_usage(deep=True).sum() / 1e6:.1f} MB")
         
         return df
     

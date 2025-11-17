@@ -32,7 +32,7 @@ def prepare_data():
         arr = loader.get_column(col)
         output_path = output_dir / f'{col}.npy'
         np.save(output_path, arr)
-        print(f"Saved {col}: {arr.shape} {arr.dtype} → {output_path}")
+        print(f"Saved {col}: {arr.shape} {arr.dtype} to {output_path}")
     
     # Save full DataFrame as well for reference
     csv_path = output_dir / 'lineitem_full.csv'
