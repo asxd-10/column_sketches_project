@@ -36,7 +36,7 @@ def prepare_data():
     
     # Save full DataFrame as well for reference
     csv_path = output_dir / 'lineitem_full.csv'
-    print(f"\nSaving full table to {csv_path} (this may take a minute)...")
+    print(f"\nSaving full table to {csv_path}")
     df.to_csv(csv_path, index=False)
     
     print("\n=== PREPARATION COMPLETE ===")

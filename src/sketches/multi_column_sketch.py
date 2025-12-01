@@ -168,34 +168,40 @@ class MultiColumnSketch:
         refinement_start = time.time()
         
         result = intersection.copy()
-        candidate_indices = np.where(intersection)[0]
         
-        # Vectorized check for all predicates
+        # Vectorized check for all predicates (optimized: check only candidates, no unnecessary copying)
         for pred in query.predicates:
+            # Early termination if no candidates left
+            if not result.any():
+                break
+                
+            # Get current candidate indices (only where result is True)
+            candidate_indices = np.where(result)[0]
+            
             col_name = pred[0]
             op = pred[1]
             base_col = self.base_data[col_name]
             
             if op == '=' and len(pred) == 3:
                 value = pred[2]
-                # Only check candidates still marked True
-                mask = result.copy()
-                result[mask] &= (base_col[mask] == value)
+                # Check only candidates, update result in-place
+                predicate_check = (base_col[candidate_indices] == value)
+                result[candidate_indices] &= predicate_check
                 
             elif op == '<' and len(pred) == 3:
                 value = pred[2]
-                mask = result.copy()
-                result[mask] &= (base_col[mask] < value)
+                predicate_check = (base_col[candidate_indices] < value)
+                result[candidate_indices] &= predicate_check
                 
             elif op == '>' and len(pred) == 3:
                 value = pred[2]
-                mask = result.copy()
-                result[mask] &= (base_col[mask] > value)
+                predicate_check = (base_col[candidate_indices] > value)
+                result[candidate_indices] &= predicate_check
                 
             elif op == 'between' and len(pred) == 4:
                 low, high = pred[2], pred[3]
-                mask = result.copy()
-                result[mask] &= (base_col[mask] >= low) & (base_col[mask] <= high)
+                predicate_check = (base_col[candidate_indices] >= low) & (base_col[candidate_indices] <= high)
+                result[candidate_indices] &= predicate_check
         
         num_matches = np.sum(result)
         refinement_time = time.time() - refinement_start
@@ -442,20 +448,28 @@ class MultiColumnSketch:
         refinement_start = time.time()
         result = intersection.copy()
         
+        # Vectorized check for all predicates (optimized: check only candidates, no unnecessary copying)
         for pred in query.predicates:
+            # Early termination if no candidates left
+            if not result.any():
+                break
+                
+            # Get current candidate indices (only where result is True)
+            candidate_indices = np.where(result)[0]
+            
             col_name = pred[0]
             op = pred[1]
             base_col = self.base_data[col_name]
             
             if op == '=' and len(pred) == 3:
-                mask = result.copy()
-                result[mask] &= (base_col[mask] == pred[2])
+                predicate_check = (base_col[candidate_indices] == pred[2])
+                result[candidate_indices] &= predicate_check
             elif op == '<' and len(pred) == 3:
-                mask = result.copy()
-                result[mask] &= (base_col[mask] < pred[2])
+                predicate_check = (base_col[candidate_indices] < pred[2])
+                result[candidate_indices] &= predicate_check
             elif op == 'between' and len(pred) == 4:
-                mask = result.copy()
-                result[mask] &= (base_col[mask] >= pred[2]) & (base_col[mask] <= pred[3])
+                predicate_check = (base_col[candidate_indices] >= pred[2]) & (base_col[candidate_indices] <= pred[3])
+                result[candidate_indices] &= predicate_check
         
         refinement_time = time.time() - refinement_start
         

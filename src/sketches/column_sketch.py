@@ -101,12 +101,16 @@ class ColumnSketch:
         # Assign unique codes CONSECUTIVELY
         num_unique = min(len(frequent_vals), self.num_codes // 2)  # Reserve space for non-unique
         
+        # Only assign unique codes to first num_unique frequent values
+        frequent_vals_assigned = frequent_vals[:num_unique]
+        
         for i in range(num_unique):
-            self.compression_map[i] = frequent_vals[i]
+            self.compression_map[i] = frequent_vals_assigned[i]
             self.unique_codes[i] = True
 
-        # Remove frequent values from samples for non-unique code assignment
-        mask = np.isin(samples, frequent_vals, invert=True)
+        # Remove ONLY assigned frequent values from samples for non-unique code assignment
+        # (Keep unassigned frequent values in equi-depth binning for proper code assignment)
+        mask = np.isin(samples, frequent_vals_assigned, invert=True)
         remaining_samples = samples[mask]
 
         # Assign non-unique codes to remaining samples (equi-depth)

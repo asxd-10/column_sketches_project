@@ -1,6 +1,6 @@
 """
 Comprehensive benchmark for Deliverable 1: Single-column baseline.
-Generates data for your report.
+Generates data for report.
 """
 
 import sys
@@ -147,7 +147,6 @@ def main():
     print(f"\nOverall statistics:")
     print(f"  Avg base access rate: {combined['base_access_rate'].mean()*100:.3f}%")
     print(f"  Avg speedup: {combined['speedup'].mean():.2f}x")
-    print(f"  Min speedup: {combined['speedup'].min():.2f}x")
     print(f"  Min speedup: {combined['speedup'].min():.2f}x")
     print(f"  Max speedup: {combined['speedup'].max():.2f}x")
 
